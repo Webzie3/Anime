@@ -1,0 +1,2706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <title>HexPlay – Anime Art, Reels & Anime Videos</title>
+    <meta name="description" content="Explore smooth swipeable Anime art, top-liked galleries, and fast Anime videos on HexPlay.">
+    <meta name="keywords" content="HexPlay, anime, anime art, anime wallpapers, anime videos, anime reels">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="HexPlay – Anime Art, Reels & Anime Videos">
+    <meta property="og:description" content="Discover, swipe, like, and comment on Anime art and Anime videos on HexPlay.">
+    <meta property="og:type" content="website">
+
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.min.js"></script>
+
+    <script id="hexplay-anti-redirect">
+      (function () {
+        window.__hexplayAllowExternal = false;
+        const origOpen = window.open.bind(window);
+        window.open = function (url, target, features) {
+          if (!window.__hexplayAllowExternal) return null;
+          window.__hexplayAllowExternal = false;
+          return origOpen(url, target || "_blank", features || "noopener,noreferrer");
+        };
+
+        document.addEventListener("click", function (e) {
+          const link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+          if (!link) return;
+          const href = (link.getAttribute("href") || "").trim();
+          if (!href || href.startsWith("#") || href.startsWith("javascript:")) return;
+          if (link.dataset.allowExternal === "true") return;
+          try {
+            const parsed = new URL(href, window.location.origin);
+            if (parsed.origin !== window.location.origin) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          } catch (_) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, true);
+      })();
+    </script>
+
+    <style>
+      :root {
+        --bg: #000000;
+        --bg-elev: #090910;
+        --surf: rgba(18, 18, 30, 0.72);
+        --surf-solid: #11111d;
+        --surf2: #19192b;
+        --accent: #ff2e63;
+        --accent-2: #8a2be2;
+        --accent-grad: linear-gradient(135deg, #ff2e63 0%, #ff6b6b 50%, #8a2be2 100%);
+        --accent-glow: rgba(255, 46, 99, 0.32);
+        --green: #22c55e;
+        --text: #f8f9ff;
+        --muted: #7c7ca3;
+        --sub: #b4b4d0;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-hot: rgba(255, 46, 99, 0.35);
+        --radius: 18px;
+        --font: 'Outfit', sans-serif;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --crop-scale: 0.3833;
+      }
+
+      *, *::before, *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 84px;
+      }
+
+      /* Subtle Ambient Glow */
+      body::before {
+        content: "";
+        position: fixed;
+        top: -180px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90vw;
+        max-width: 900px;
+        height: 420px;
+        background: radial-gradient(ellipse at center, rgba(255, 46, 99, 0.18) 0%, rgba(138, 43, 226, 0.1) 45%, transparent 72%);
+        pointer-events: none;
+        z-index: 0;
+        filter: blur(20px);
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 120;
+        background: rgba(0, 0, 0, 0.78);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border-bottom: 1px solid var(--border);
+        padding: 0.85rem 1.25rem;
+      }
+
+      nav {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: var(--text);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        letter-spacing: -0.8px;
+        cursor: pointer;
+      }
+
+      .logo-badge {
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+        background: var(--accent-grad);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        box-shadow: 0 4px 16px var(--accent-glow);
+      }
+
+      .logo-tag {
+        font-size: 0.62rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        padding: 3px 7px;
+        border-radius: 999px;
+        background: rgba(255, 46, 99, 0.16);
+        color: #ff6b8b;
+        border: 1px solid rgba(255, 46, 99, 0.28);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .glass-btn {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        color: var(--text);
+        height: 38px;
+        padding: 0 13px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-family: var(--font);
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s var(--ease);
+        text-decoration: none;
+      }
+
+      .glass-btn:hover {
+        border-color: var(--border-hot);
+        background: rgba(255, 46, 99, 0.14);
+        transform: translateY(-1px);
+      }
+
+      /* Hero & Controls */
+      .hero {
+        position: relative;
+        z-index: 2;
+        padding: 1.15rem 1.25rem 0.6rem;
+      }
+
+      .hero-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+
+      .search-bar-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 0.9rem;
+      }
+
+      .search-wrap {
+        flex: 1;
+        position: relative;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 0.82rem 1.2rem 0.82rem 2.85rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--text);
+        font-family: var(--font);
+        font-size: 0.92rem;
+        outline: none;
+        transition: all 0.28s var(--ease);
+      }
+
+      .search-input:focus {
+        border-color: var(--accent);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 0 4px rgba(255, 46, 99, 0.16);
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 1.05rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      .view-toggle-btn {
+        height: 44px;
+        padding: 0 15px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        font-family: var(--font);
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.25s var(--ease);
+      }
+
+      .view-toggle-btn.active,
+      .view-toggle-btn:hover {
+        background: var(--accent-grad);
+        border-color: transparent;
+        box-shadow: 0 6px 20px var(--accent-glow);
+      }
+
+      .category-pills {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+
+      .category-pills::-webkit-scrollbar { display: none; }
+
+      .cat-pill {
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--sub);
+        border: 1px solid var(--border);
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-family: var(--font);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.25s var(--ease);
+      }
+
+      .cat-pill:hover {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .cat-pill.active {
+        background: var(--accent-grad);
+        color: #fff;
+        border-color: transparent;
+        box-shadow: 0 4px 18px var(--accent-glow);
+      }
+
+      /* Main Content */
+      .main {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        max-width: 1280px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0.9rem 1.25rem 2rem;
+      }
+
+      .row-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 1.15rem;
+      }
+
+      .row-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .row-accent-bar {
+        width: 4px;
+        height: 22px;
+        border-radius: 4px;
+        background: var(--accent-grad);
+      }
+
+      .row-head h2 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+      }
+
+      .result-count {
+        font-size: 0.78rem;
+        color: var(--muted);
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+      }
+
+      /* One-by-One Vertical Feed Layout (Default for Anime Images) */
+      .feed-stream {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        max-width: 540px;
+        margin: 0 auto;
+      }
+
+      /* Grid Layout (For Videos or Grid Mode) */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.15rem;
+      }
+
+      /* Staggered Card Reveal */
+      @keyframes cardReveal {
+        from {
+          opacity: 0;
+          transform: translateY(22px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .anime-card {
+        position: relative;
+        background: var(--surf);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        overflow: hidden;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+        animation: cardReveal 0.45s var(--ease) both;
+      }
+
+      .anime-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--border-hot);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.7), 0 0 24px rgba(255, 46, 99, 0.12);
+      }
+
+      .card-media {
+        position: relative;
+        width: 100%;
+        background: #0b0b14;
+        overflow: hidden;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .feed-stream .card-media.is-image {
+        aspect-ratio: 4 / 5;
+      }
+
+      .gallery-grid .card-media.is-image {
+        aspect-ratio: 3 / 4;
+      }
+
+      .card-media.is-video {
+        aspect-ratio: 16 / 9;
+      }
+
+      .card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.55s var(--ease);
+      }
+
+      .anime-card:hover .card-media img {
+        transform: scale(1.04);
+      }
+
+      .media-gradient {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.15) 42%, transparent 72%);
+        pointer-events: none;
+      }
+
+      .card-badges {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      .pill-badge {
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.62);
+        backdrop-filter: blur(8px);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .pill-badge.video-badge {
+        background: var(--accent-grad);
+        border: none;
+      }
+
+      .pill-badge.rank-badge {
+        background: linear-gradient(135deg, #f59e0b, #ef4444);
+        border: none;
+      }
+
+      .play-center-btn {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.92);
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: var(--accent-grad);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 28px rgba(255, 46, 99, 0.55);
+        transition: transform 0.25s var(--ease);
+        z-index: 3;
+      }
+
+      .anime-card:hover .play-center-btn {
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+
+      .play-triangle {
+        width: 0;
+        height: 0;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-left: 17px solid #fff;
+        margin-left: 4px;
+      }
+
+      .swipe-hint-chip {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.9);
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 4px 10px;
+        border-radius: 999px;
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      /* Heart Burst Animation on Double Tap */
+      @keyframes heartBurst {
+        0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-12deg); }
+        35% { opacity: 1; transform: translate(-50%, -50%) scale(1.22) rotate(6deg); }
+        65% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+        100% { opacity: 0; transform: translate(-50%, -62%) scale(1.45) rotate(0deg); }
+      }
+
+      .heart-burst {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        font-size: 4.4rem;
+        pointer-events: none;
+        z-index: 15;
+        filter: drop-shadow(0 0 24px rgba(255, 46, 99, 0.85));
+        animation: heartBurst 0.82s var(--ease) forwards;
+      }
+
+      /* Card Footer & Actions */
+      .card-footer {
+        padding: 13px 15px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .card-title {
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card-sub {
+        font-size: 0.74rem;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .action-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .action-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .act-btn {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-family: var(--font);
+        font-size: 0.78rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: all 0.22s var(--ease);
+      }
+
+      .act-btn:hover {
+        background: rgba(255, 255, 255, 0.11);
+        transform: scale(1.03);
+      }
+
+      .act-btn.liked {
+        background: rgba(255, 46, 99, 0.18);
+        border-color: rgba(255, 46, 99, 0.55);
+        color: #ff5c86;
+      }
+
+      .act-btn.liked svg {
+        fill: #ff2e63;
+        stroke: #ff2e63;
+        animation: popHeart 0.35s var(--ease);
+      }
+
+      @keyframes popHeart {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.35); }
+        100% { transform: scale(1); }
+      }
+
+      /* Fullscreen Swipe / Reels Viewer */
+      #swipeViewer {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        background: #000;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      #swipeViewer.open {
+        display: flex;
+        animation: fadeInFast 0.25s var(--ease);
+      }
+
+      @keyframes fadeInFast {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .swipe-topbar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 25;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent);
+      }
+
+      .swipe-counter {
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .swipe-track {
+        width: 100%;
+        height: 100dvh;
+        overflow-y: auto;
+        scroll-snap-type: y mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+      }
+
+      .swipe-track::-webkit-scrollbar { display: none; }
+
+      .swipe-slide {
+        position: relative;
+        width: 100%;
+        height: 100dvh;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+        overflow: hidden;
+      }
+
+      .swipe-slide-bg {
+        position: absolute;
+        inset: -24px;
+        background-size: cover;
+        background-position: center;
+        filter: blur(36px) brightness(0.32);
+        transform: scale(1.1);
+        z-index: 0;
+      }
+
+      .swipe-slide img {
+        position: relative;
+        z-index: 2;
+        max-width: 100%;
+        max-height: 100dvh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      .swipe-side-actions {
+        position: absolute;
+        right: 14px;
+        bottom: 92px;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .reel-fab {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: rgba(15, 15, 24, 0.65);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.2s var(--ease), background 0.2s;
+      }
+
+      .reel-fab:active { transform: scale(0.9); }
+
+      .reel-fab.liked {
+        background: rgba(255, 46, 99, 0.3);
+        border-color: #ff2e63;
+        color: #ff2e63;
+      }
+
+      .reel-fab.liked svg {
+        fill: #ff2e63;
+        stroke: #ff2e63;
+      }
+
+      .reel-fab-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .reel-fab-count {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      }
+
+      .swipe-caption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 15;
+        padding: 36px 76px 26px 18px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 60%, transparent 100%);
+        pointer-events: none;
+      }
+
+      .swipe-caption h3 {
+        font-size: 1.08rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .swipe-caption p {
+        font-size: 0.78rem;
+        color: var(--sub);
+      }
+
+      .swipe-nav-arrows {
+        position: fixed;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 25;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      @media (max-width: 768px) {
+        .swipe-nav-arrows { display: none; }
+      }
+
+      /* Comments Bottom Sheet Drawer */
+      #commentsBackdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 3000;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        align-items: flex-end;
+        justify-content: center;
+      }
+
+      #commentsBackdrop.open {
+        display: flex;
+      }
+
+      .comments-sheet {
+        width: 100%;
+        max-width: 560px;
+        height: 72dvh;
+        background: #0e0e18;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-bottom: none;
+        border-radius: 26px 26px 0 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        animation: slideUpSheet 0.3s var(--ease);
+      }
+
+      @keyframes slideUpSheet {
+        from { transform: translateY(100%); }
+        to { transform: translateY(0); }
+      }
+
+      .sheet-handle {
+        width: 42px;
+        height: 4px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.2);
+        margin: 10px auto 6px;
+      }
+
+      .sheet-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 18px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .sheet-header h3 {
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .comments-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .comment-item {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        animation: cardReveal 0.25s var(--ease);
+      }
+
+      .comment-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--accent-grad);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .comment-body {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 9px 12px;
+      }
+
+      .comment-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 3px;
+      }
+
+      .comment-author {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .comment-time {
+        font-size: 0.68rem;
+        color: var(--muted);
+      }
+
+      .comment-text {
+        font-size: 0.86rem;
+        color: var(--sub);
+        line-height: 1.4;
+        word-break: break-word;
+      }
+
+      .comment-form {
+        padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border);
+        background: #0a0a12;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .comment-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .comment-input {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px 13px;
+        color: #fff;
+        font-family: var(--font);
+        font-size: 0.86rem;
+        outline: none;
+      }
+
+      .comment-input:focus {
+        border-color: var(--accent);
+      }
+
+      .comment-send-btn {
+        background: var(--accent-grad);
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 0 18px;
+        font-family: var(--font);
+        font-weight: 700;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+
+      .comment-send-btn:active { transform: scale(0.95); }
+
+      /* Views: Space & Support */
+      .space-view {
+        display: none;
+        position: relative;
+        z-index: 2;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 1.25rem 1.25rem 2.5rem;
+        width: 100%;
+        flex: 1;
+      }
+
+      .space-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .tab-btn {
+        flex: 1;
+        padding: 10px;
+        background: var(--surf-solid);
+        border: 1px solid var(--border);
+        color: var(--sub);
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        font-family: var(--font);
+        transition: all 0.25s var(--ease);
+      }
+
+      .tab-btn.active {
+        background: var(--accent-grad);
+        color: #fff;
+        border-color: transparent;
+      }
+
+      .space-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+        gap: 14px;
+      }
+
+      .space-card {
+        background: var(--surf-solid);
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+
+      .space-card img {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        display: block;
+      }
+
+      .space-card-body { padding: 10px; }
+
+      .space-card-body h3 {
+        font-size: 0.84rem;
+        margin-bottom: 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .btn-group { display: flex; gap: 6px; }
+
+      .mini-btn {
+        flex: 1;
+        padding: 7px 6px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.75rem;
+        font-family: var(--font);
+      }
+
+      .mini-play { background: var(--accent); color: #fff; }
+      .mini-del { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+      .support-card-box {
+        background: var(--surf);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 24px;
+        max-width: 460px;
+        margin: 0 auto;
+        text-align: center;
+        backdrop-filter: blur(16px);
+      }
+
+      .support-card-box h3 { color: var(--accent); margin-bottom: 8px; }
+      .support-card-box p { color: var(--sub); font-size: 0.86rem; margin-bottom: 14px; line-height: 1.5; }
+
+      .inp {
+        width: 100%;
+        padding: 12px;
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        color: #fff;
+        font-family: var(--font);
+        margin-bottom: 12px;
+        outline: none;
+        font-size: 0.9rem;
+      }
+
+      .inp:focus { border-color: var(--accent); }
+      textarea.inp { resize: vertical; min-height: 95px; }
+
+      .btn {
+        padding: 0.9rem 1rem;
+        border-radius: 12px;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: var(--font);
+        width: 100%;
+        font-size: 0.9rem;
+        transition: transform 0.2s;
+      }
+
+      .btn-yes { background: var(--accent-grad); color: #fff; box-shadow: 0 6px 20px var(--accent-glow); }
+      .btn-no { background: rgba(255, 255, 255, 0.1); color: #fff; }
+      .btn-green { background: var(--green); color: #fff; }
+
+      /* Modals */
+      .modal-bg {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.72);
+        z-index: 4000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1.2rem;
+        backdrop-filter: blur(12px);
+      }
+
+      .modal-content {
+        background: #10101c;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 24px;
+        padding: 1.8rem 1.5rem;
+        text-align: center;
+        max-width: 380px;
+        width: 100%;
+      }
+
+      .ep-modal-content {
+        background: #10101c;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 24px;
+        padding: 1.5rem;
+        width: 100%;
+        max-width: 640px;
+      }
+
+      .ep-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 12px;
+        max-height: 380px;
+        overflow-y: auto;
+        margin-top: 1rem;
+      }
+
+      .ep-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .ep-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-3px);
+      }
+
+      .ep-thumb { position: relative; aspect-ratio: 16 / 9; background: #141422; }
+      .ep-thumb img { width: 100%; height: 100%; object-fit: cover; }
+      .ep-num {
+        position: absolute; top: 6px; left: 6px;
+        background: rgba(0, 0, 0, 0.78); color: #fff;
+        font-size: 0.68rem; padding: 2px 7px; border-radius: 6px; font-weight: 700;
+      }
+      .ep-title {
+        padding: 9px; font-size: 0.78rem; color: #fff; text-align: center;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+
+      /* Secure Video Player Modal */
+      #playerModal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100dvh;
+        background: #000;
+        z-index: 5000;
+        flex-direction: column;
+        overflow: hidden;
+        touch-action: none !important;
+      }
+
+      .player-wrapper {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100vw;
+        height: 100dvh;
+        position: relative;
+        background: #000;
+        overflow: hidden;
+      }
+
+      #iframeContainer {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        display: none;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #iframePlayer {
+        width: 300vw;
+        height: 300vh;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        border: none;
+        z-index: 1;
+        background: #000;
+        transform: translate(-50%, -50%) scale(var(--crop-scale, 0.3833));
+        transform-origin: center center;
+      }
+
+      #nativePlayer {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        object-fit: contain;
+      }
+
+      .player-wrapper.force-horizontal #iframePlayer {
+        width: calc(var(--horiz-w, 100vh) * 3);
+        height: calc(var(--horiz-h, 100vw) * 3);
+        transform: translate(-50%, -50%) rotate(90deg) scale(var(--crop-scale, 0.3833));
+      }
+
+      .player-wrapper.force-horizontal #nativePlayer {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: var(--horiz-w, 100vh);
+        height: var(--horiz-h, 100vw);
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
+
+      #adContainer {
+        position: absolute;
+        inset: 0;
+        background: #000;
+        z-index: 90;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .skip-btn {
+        position: absolute;
+        bottom: 28px;
+        right: 28px;
+        background: rgba(0, 0, 0, 0.8);
+        border: 1px solid var(--border);
+        color: #fff;
+        padding: 0.6rem 1.2rem;
+        border-radius: 50px;
+        font-family: var(--font);
+        z-index: 95;
+        cursor: pointer;
+        font-weight: 600;
+        display: none;
+      }
+
+      .skip-btn.disabled { opacity: 0.6; cursor: not-allowed; }
+
+      #touchCatcher {
+        position: absolute;
+        inset: 0;
+        z-index: 50;
+        background: transparent;
+      }
+
+      .smart-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 99;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.5s ease;
+      }
+
+      .smart-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .glass-top {
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.92), transparent);
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        pointer-events: auto;
+      }
+
+      .ui-back-btn {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .overlay-title {
+        color: #fff;
+        font-weight: 600;
+        font-size: 1.05rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .watermark-logo {
+        position: absolute;
+        bottom: 22px;
+        right: 30px;
+        color: rgba(255, 255, 255, 0.35);
+        font-size: 1.4rem;
+        font-weight: 900;
+        letter-spacing: 3px;
+      }
+
+      /* Toast */
+      #toast {
+        position: fixed;
+        bottom: 92px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: rgba(20, 20, 34, 0.92);
+        border: 1px solid var(--border-hot);
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 6000;
+        transition: all 0.3s var(--ease);
+        backdrop-filter: blur(12px);
+      }
+
+      #toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* Loader & Empty */
+      .loader {
+        border: 3px solid rgba(255, 255, 255, 0.08);
+        border-top: 3px solid var(--accent);
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        animation: spin 0.9s linear infinite;
+        margin: 2.5rem auto;
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 3rem 1.5rem;
+        background: var(--surf);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        color: var(--sub);
+      }
+
+      footer {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 2rem 1rem 1.8rem;
+        border-top: 1px solid var(--border);
+        margin-top: 2rem;
+        background: rgba(9, 9, 16, 0.85);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 0.8rem;
+        justify-content: center;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .soc-btn {
+        padding: 0.5rem 1.1rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 600;
+        border: 1px solid var(--border);
+        transition: all 0.2s;
+      }
+
+      .soc-btn:hover {
+        background: var(--accent-grad);
+        border-color: transparent;
+      }
+
+      .footer-txt { color: var(--muted); font-size: 0.8rem; }
+
+      /* Bottom Navigation */
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(6, 6, 12, 0.92);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-around;
+        padding: 9px 6px calc(10px + env(safe-area-inset-bottom));
+        z-index: 1500;
+      }
+
+      .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: var(--muted);
+        font-size: 0.68rem;
+        font-weight: 600;
+        gap: 4px;
+        background: none;
+        border: none;
+        font-family: var(--font);
+        cursor: pointer;
+        transition: color 0.2s, transform 0.2s;
+      }
+
+      .nav-item.active {
+        color: #ff4b7b;
+      }
+
+      .nav-item:active { transform: scale(0.92); }
+    </style>
+</head>
+<body>
+
+<!-- Ban Gate (Passive Firebase Check Only - No GPS/Permissions) -->
+<div id="banGate" class="modal-bg" style="z-index: 99999;">
+    <div class="modal-content">
+        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🚫</div>
+        <h3 style="color: var(--accent); margin-bottom: 8px;">Access Denied</h3>
+        <p style="color: var(--sub); font-size: 0.88rem; margin-bottom: 16px;">This device has been restricted from HexPlay.</p>
+        <button type="button" class="btn btn-yes" onclick="switchSection('support')">Contact Support</button>
+    </div>
+</div>
+
+<!-- Episodes Modal -->
+<div id="episodesModal" class="modal-bg">
+    <div class="ep-modal-content">
+        <h3 id="epModalTitle" style="color: #fff; font-size: 1.15rem; font-weight: 700;">Select Episode</h3>
+        <div id="epListContainer" class="ep-grid"></div>
+        <button type="button" class="btn btn-no" style="margin-top: 1.25rem;" onclick="document.getElementById('episodesModal').style.display='none'">Close</button>
+    </div>
+</div>
+
+<!-- Header -->
+<header>
+  <nav>
+    <a href="#home" class="logo" onclick="switchSection('home'); return false;">
+      <span class="logo-badge">▶</span>
+      <span>HexPlay</span>
+      <span class="logo-tag">Anime</span>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="glass-btn" onclick="openSwipeMode(0)" title="Swipe Anime Reels">
+        <span>✨</span><span>Swipe</span>
+      </button>
+      <button type="button" class="glass-btn" onclick="switchSection('support')" title="Support">
+        <span>💬</span><span>Support</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Main Anime View -->
+<div id="catalogView">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="search-bar-row">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search anime art, characters, anime videos...">
+        </div>
+        <button type="button" id="layoutToggleBtn" class="view-toggle-btn" onclick="toggleFeedLayout()" title="Switch 1-by-1 Feed / Grid">
+          <span id="layoutToggleIcon">▤</span>
+          <span id="layoutToggleLabel">Grid</span>
+        </button>
+      </div>
+
+      <div class="category-pills" id="categoryPills">
+        <button type="button" class="cat-pill active" data-cat="images" onclick="setAnimeTab('images')">🖼️ Anime Images</button>
+        <button type="button" class="cat-pill" data-cat="videos" onclick="setAnimeTab('videos')">🎬 Anime Videos</button>
+        <button type="button" class="cat-pill" data-cat="top" onclick="setAnimeTab('top')">🔥 Most Liked</button>
+        <button type="button" class="cat-pill" data-cat="wallpaper" onclick="setAnimeTab('wallpaper')">📱 Wallpapers</button>
+        <button type="button" class="cat-pill" data-cat="all" onclick="setAnimeTab('all')">✨ All Anime</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="row-head">
+      <div class="row-title-wrap">
+        <span class="row-accent-bar"></span>
+        <h2 id="galleryTitle">Anime Showcase</h2>
+      </div>
+      <span class="result-count" id="resultCount">0 items</span>
+    </div>
+
+    <div id="loading" class="loader"></div>
+    <div id="gallery" class="feed-stream" style="display: none;"></div>
+  </main>
+</div>
+
+<!-- My Space View (Liked & Watch History) -->
+<section id="spaceView" class="space-view">
+  <div class="space-header">
+    <h2>My Space</h2>
+    <button type="button" class="glass-btn" onclick="switchSection('home')">← Back</button>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tabLiked" onclick="switchSpaceTab('liked')">❤️ Liked Anime</button>
+    <button type="button" class="tab-btn" id="tabHistory" onclick="switchSpaceTab('history')">🕒 Watch History</button>
+  </div>
+
+  <div id="contentGrid" class="space-grid"></div>
+</section>
+
+<!-- Support View (No GPS Required) -->
+<section id="supportView" class="space-view">
+  <div class="space-header">
+    <h2>Support</h2>
+    <button type="button" class="glass-btn" onclick="switchSection('home')">← Back</button>
+  </div>
+
+  <div class="support-card-box">
+    <div id="supFormSection">
+      <h3>Contact HexPlay</h3>
+      <p>Have a request for an anime series, artwork, or found a bug? Send us a message directly.</p>
+      <input type="text" id="reqName" class="inp" placeholder="Your Name">
+      <input type="text" id="reqContact" class="inp" placeholder="Email or Telegram / Discord Handle *">
+      <textarea id="reqMsg" class="inp" placeholder="Write your message or anime request... *"></textarea>
+      <button type="button" class="btn btn-yes" id="submitSupportBtn" onclick="submitSupportRequest()">Send Message</button>
+    </div>
+
+    <div id="supWaitingSection" style="display:none;">
+      <div style="font-size: 3rem; margin-bottom: 10px;">🕒</div>
+      <h3 style="color: #fff;">Message Sent</h3>
+      <p>Your support ticket is pending review by the admin.</p>
+    </div>
+
+    <div id="supReplySection" style="display:none;">
+      <div style="font-size: 3rem; margin-bottom: 10px;">✅</div>
+      <h3 style="color: var(--green);">Admin Replied</h3>
+      <p id="adminReplyText" style="color: #fff; background: rgba(34,197,94,0.12); padding: 12px; border-radius: 10px; border-left: 3px solid var(--green); text-align:left;"></p>
+      <button type="button" class="btn btn-green" onclick="acknowledgeSupportReply()">Done</button>
+    </div>
+  </div>
+</section>
+
+<!-- Fullscreen Smooth Swipe / Scroll Viewer -->
+<div id="swipeViewer">
+  <div class="swipe-topbar">
+    <button type="button" class="ui-back-btn" onclick="closeSwipeMode()" aria-label="Close">✕</button>
+    <span class="swipe-counter" id="swipeCounter">1 / 1</span>
+  </div>
+  <div class="swipe-nav-arrows">
+    <button type="button" class="reel-fab" onclick="navigateSwipe(-1)" title="Previous">▲</button>
+    <button type="button" class="reel-fab" onclick="navigateSwipe(1)" title="Next">▼</button>
+  </div>
+  <div class="swipe-track" id="swipeTrack"></div>
+</div>
+
+<!-- Comments Bottom Sheet -->
+<div id="commentsBackdrop" onclick="if(event.target === this) closeComments()">
+  <div class="comments-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3 id="commentsHeading">Comments</h3>
+      <button type="button" class="glass-btn" style="height:32px; padding:0 11px;" onclick="closeComments()">✕</button>
+    </div>
+    <div class="comments-list" id="commentsList"></div>
+    <div class="comment-form">
+      <div class="comment-row">
+        <input type="text" id="commentNameInput" class="comment-input" style="max-width: 135px;" placeholder="Your Name" maxlength="24">
+        <input type="text" id="commentTextInput" class="comment-input" placeholder="Add an anime comment..." maxlength="260">
+        <button type="button" class="comment-send-btn" onclick="postComment()">Post</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Video Player Modal -->
+<div id="playerModal">
+  <div class="player-wrapper" id="playerWrapper">
+    <div id="adContainer">
+      <div id="adMediaContainer" style="width:100%; height:100%; display:flex; justify-content:center; align-items:center;"></div>
+      <button type="button" id="skipBtn" class="skip-btn disabled">Skip Ad (5)</button>
+    </div>
+    <div id="iframeContainer">
+      <div id="touchCatcher"></div>
+      <div class="smart-overlay" id="smartOverlay">
+        <div class="glass-top">
+          <button type="button" class="ui-back-btn" id="uiBackBtn">⬅</button>
+          <span class="overlay-title" id="overlayTitle">Anime Player</span>
+        </div>
+        <div class="watermark-logo">HEXPLAY</div>
+      </div>
+      <video id="nativePlayer" controls playsinline webkit-playsinline style="display:none;"></video>
+      <iframe id="iframePlayer" allowfullscreen webkitallowfullscreen mozallowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<footer>
+  <div class="social-links" id="footerSocials"></div>
+  <p class="footer-txt">© 2026 HexPlay Anime. Swipe, Like & Enjoy.</p>
+</footer>
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+  <button type="button" class="nav-item active" id="navHome" onclick="navJump('images')">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+    Anime Art
+  </button>
+  <button type="button" class="nav-item" id="navSwipe" onclick="openSwipeMode(0)">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"></rect><path d="M12 18h.01"></path></svg>
+    Swipe
+  </button>
+  <button type="button" class="nav-item" id="navVideos" onclick="navJump('videos')">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+    Videos
+  </button>
+  <button type="button" class="nav-item" id="navTop" onclick="navJump('top')">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+    Top Liked
+  </button>
+  <button type="button" class="nav-item" id="navSpace" onclick="switchSection('space')">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    My Space
+  </button>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+  import { getDatabase, ref, onValue, set, push, update, get, remove } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCTfvrtZuHXk3RW91Dcwpbghhq--D6X2s8",
+    authDomain: "inshelp-f2cba.firebaseapp.com",
+    databaseURL: "https://inshelp-f2cba-default-rtdb.firebaseio.com",
+    projectId: "inshelp-f2cba"
+  };
+
+  const WORKER_URL = "https://shy-heart-bf9d.ekgf2003.workers.dev/?url=";
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // Simple local visitor ID (no invasive tracking / no GPS / no camera)
+  function getVisitorId() {
+    let id = localStorage.getItem("hexplay_visitor_id");
+    if (!id) {
+      id = "HX-" + Math.random().toString(36).slice(2, 10).toUpperCase();
+      localStorage.setItem("hexplay_visitor_id", id);
+    }
+    return id;
+  }
+
+  const deviceId = getVisitorId();
+
+  // Generates stylish inline SVG anime demo posters if Firebase anime_images node is empty
+  function makeDemoSvg(title, sub, c1, c2) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${c1}"/>
+          <stop offset="100%" stop-color="${c2}"/>
+        </linearGradient>
+        <radialGradient id="glow" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="800" height="1000" fill="#070712"/>
+      <rect width="800" height="1000" fill="url(#g)" opacity="0.72"/>
+      <circle cx="400" cy="340" r="240" fill="url(#glow)"/>
+      <circle cx="400" cy="340" r="150" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+      <path d="M220 760 Q400 540 580 760 L640 1000 L160 1000 Z" fill="rgba(5,5,14,0.75)"/>
+      <text x="400" y="348" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="78" font-weight="900" letter-spacing="6">ANIME</text>
+      <text x="400" y="405" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="sans-serif" font-size="26" font-weight="600" letter-spacing="4">${sub}</text>
+      <text x="400" y="870" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="38" font-weight="800">${title}</text>
+      <text x="400" y="920" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-family="sans-serif" font-size="20">Add real anime images from Admin Panel -> anime_images</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+  const DEMO_ANIME_IMAGES = [
+    {
+      id: "demo_anime_1",
+      title: "Neon Kitsune Blade",
+      imageUrl: makeDemoSvg("Neon Kitsune Blade", "CYBER ANIME • 4K", "#ff2e63", "#2b1055"),
+      tag: "Wallpaper",
+      category: "anime",
+      kind: "image",
+      baseLikes: 248,
+      addedDate: "2026-11-28T10:00:00Z"
+    },
+    {
+      id: "demo_anime_2",
+      title: "Crimson Moon Shinobi",
+      imageUrl: makeDemoSvg("Crimson Moon Shinobi", "DARK FANTASY", "#9d174d", "#1e1b4b"),
+      tag: "Anime Art",
+      category: "anime",
+      kind: "image",
+      baseLikes: 412,
+      addedDate: "2026-11-27T14:00:00Z"
+    },
+    {
+      id: "demo_anime_3",
+      title: "Sakura Valkyrie Glow",
+      imageUrl: makeDemoSvg("Sakura Valkyrie Glow", "AESTHETIC • HD", "#ec4899", "#4c1d95"),
+      tag: "Wallpaper",
+      category: "anime",
+      kind: "image",
+      baseLikes: 189,
+      addedDate: "2026-11-26T09:30:00Z"
+    }
+  ];
+
+  // State
+  let firebaseImages = [];
+  let firebaseVideos = [];
+  let likesMap = {};      // { itemId: { userId: true } }
+  let commentsMap = {};   // { itemId: { commentId: { name, text, time } } }
+  let localLikes = JSON.parse(localStorage.getItem("hexplay_liked_ids") || "{}");
+  let activeTab = "images"; // images | videos | top | wallpaper | all
+  let layoutMode = "feed";  // feed (1-by-1) | grid
+  let currentSpaceTab = "liked";
+  let activeAd = null;
+  let activeCommentItemId = null;
+  let currentSwipeList = [];
+  let currentSwipeIndex = 0;
+
+  function esc(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function isAnimeEntry(item) {
+    if (!item) return false;
+    if (item.isAnime === true || item.isAnime === "true") return true;
+    const blob = [item.category, item.genre, item.tag, item.tags, item.title]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+    return blob.includes("anime") || blob.includes("waifu") || blob.includes("manga") || blob.includes("otaku") || blob.includes("hentai") || blob.includes("amv");
+  }
+
+  function getLikeCount(item) {
+    const remoteUsers = likesMap[item.id] ? Object.keys(likesMap[item.id]).length : 0;
+    const base = Number(item.likes || item.baseLikes || 0);
+    const localExtra = (!likesMap[item.id]?.[deviceId] && localLikes[item.id]) ? 1 : 0;
+    return base + remoteUsers + localExtra;
+  }
+
+  function isLikedByMe(itemId) {
+    return Boolean(likesMap[itemId]?.[deviceId] || localLikes[itemId]);
+  }
+
+  function getCommentCount(itemId) {
+    const remote = commentsMap[itemId] ? Object.keys(commentsMap[itemId]).length : 0;
+    return remote;
+  }
+
+  function getAllAnimeImages() {
+    const source = firebaseImages.length > 0 ? firebaseImages : DEMO_ANIME_IMAGES;
+    return source
+      .filter(item => item.category ? isAnimeEntry(item) : true)
+      .map(item => ({ ...item, kind: "image" }));
+  }
+
+  function getAllAnimeVideos() {
+    return firebaseVideos
+      .filter(v => isAnimeEntry(v))
+      .map(v => ({ ...v, kind: "video" }));
+  }
+
+  function getCombinedAnime() {
+    return [...getAllAnimeImages(), ...getAllAnimeVideos()];
+  }
+
+  // Firebase Listeners
+  onValue(ref(db, "anime_images"), (snap) => {
+    document.getElementById("loading").style.display = "none";
+    const data = snap.val();
+    firebaseImages = [];
+    if (data) {
+      Object.keys(data).forEach(k => firebaseImages.push({ id: k, ...data[k] }));
+      firebaseImages.sort((a, b) => new Date(b.addedDate || 0) - new Date(a.addedDate || 0));
+    }
+    renderFeed();
+  }, () => {
+    document.getElementById("loading").style.display = "none";
+    renderFeed();
+  });
+
+  onValue(ref(db, "videos"), (snap) => {
+    document.getElementById("loading").style.display = "none";
+    const data = snap.val();
+    firebaseVideos = [];
+    if (data) {
+      Object.keys(data).forEach(k => firebaseVideos.push({ id: k, ...data[k] }));
+      firebaseVideos.sort((a, b) => new Date(b.addedDate || 0) - new Date(a.addedDate || 0));
+    }
+    renderFeed();
+  });
+
+  onValue(ref(db, "anime_likes"), (snap) => {
+    likesMap = snap.val() || {};
+    renderFeed();
+    if (document.getElementById("swipeViewer").classList.contains("open")) {
+      refreshSwipeCounts();
+    }
+  });
+
+  onValue(ref(db, "anime_comments"), (snap) => {
+    commentsMap = snap.val() || {};
+    renderFeed();
+    if (activeCommentItemId) renderCommentsList(activeCommentItemId);
+    if (document.getElementById("swipeViewer").classList.contains("open")) {
+      refreshSwipeCounts();
+    }
+  });
+
+  onValue(ref(db, "settings/ad"), (snap) => { activeAd = snap.val(); });
+
+  onValue(ref(db, "users/" + deviceId), (snap) => {
+    if (snap.exists() && snap.val().banned) {
+      document.getElementById("banGate").style.display = "flex";
+    } else {
+      document.getElementById("banGate").style.display = "none";
+    }
+  });
+
+  onValue(ref(db, "settings/social"), (snap) => {
+    const data = snap.val();
+    const fs = document.getElementById("footerSocials");
+    fs.innerHTML = "";
+    if (!data) return;
+    const entries = [
+      ["discord", "Discord"],
+      ["telegram", "Telegram"],
+      ["whatsapp", "WhatsApp"],
+      ["instagram", "Instagram"],
+      ["x", "X"]
+    ];
+    entries.forEach(([k, label]) => {
+      if (!data[k]) return;
+      const a = document.createElement("a");
+      a.href = data[k];
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.dataset.allowExternal = "true";
+      a.className = "soc-btn";
+      a.textContent = label;
+      fs.appendChild(a);
+    });
+  });
+
+  // Navigation & Tabs
+  window.switchSection = function(name) {
+    document.getElementById("catalogView").style.display = name === "home" ? "block" : "none";
+    document.getElementById("spaceView").style.display = name === "space" ? "block" : "none";
+    document.getElementById("supportView").style.display = name === "support" ? "block" : "none";
+
+    if (name === "space") {
+      setBottomNavActive("navSpace");
+      renderSpaceView();
+    } else if (name === "support") {
+      initSupportView();
+    } else {
+      renderFeed();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  function setBottomNavActive(id) {
+    document.querySelectorAll(".bottom-nav .nav-item").forEach(b => b.classList.remove("active"));
+    const el = document.getElementById(id);
+    if (el) el.classList.add("active");
+  }
+
+  window.navJump = function(tab) {
+    switchSection("home");
+    setAnimeTab(tab);
+  };
+
+  window.setAnimeTab = function(tab) {
+    activeTab = tab;
+    document.querySelectorAll(".cat-pill").forEach(p => p.classList.toggle("active", p.dataset.cat === tab));
+    if (tab === "videos") setBottomNavActive("navVideos");
+    else if (tab === "top") setBottomNavActive("navTop");
+    else setBottomNavActive("navHome");
+    renderFeed();
+  };
+
+  window.toggleFeedLayout = function() {
+    layoutMode = layoutMode === "feed" ? "grid" : "feed";
+    const btn = document.getElementById("layoutToggleBtn");
+    const icon = document.getElementById("layoutToggleIcon");
+    const label = document.getElementById("layoutToggleLabel");
+    if (layoutMode === "grid") {
+      btn.classList.add("active");
+      icon.textContent = "▢";
+      label.textContent = "1-by-1";
+    } else {
+      btn.classList.remove("active");
+      icon.textContent = "▤";
+      label.textContent = "Grid";
+    }
+    renderFeed();
+  };
+
+  // Render Main Anime Feed / Grid
+  function renderFeed() {
+    const term = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    let items = [];
+    let heading = "Anime Showcase";
+
+    if (activeTab === "images") {
+      items = getAllAnimeImages();
+      heading = "Anime Images (1-by-1)";
+    } else if (activeTab === "videos") {
+      items = getAllAnimeVideos();
+      heading = "Anime Videos & Series";
+    } else if (activeTab === "wallpaper") {
+      items = getAllAnimeImages().filter(i => String(i.tag || i.title || "").toLowerCase().includes("wallpaper"));
+      if (items.length === 0) items = getAllAnimeImages();
+      heading = "Anime Wallpapers";
+    } else if (activeTab === "top") {
+      items = getCombinedAnime().sort((a, b) => getLikeCount(b) - getLikeCount(a));
+      heading = "🔥 Most Liked Anime";
+    } else {
+      items = getCombinedAnime();
+      heading = "All Anime Collection";
+    }
+
+    if (term) {
+      items = items.filter(i =>
+        String(i.title || "").toLowerCase().includes(term) ||
+        String(i.tag || "").toLowerCase().includes(term)
+      );
+    }
+
+    const gallery = document.getElementById("gallery");
+    const countEl = document.getElementById("resultCount");
+    document.getElementById("galleryTitle").textContent = heading;
+    countEl.textContent = `${items.length} anime`;
+
+    // Videos look best in grid; images follow user toggle (default 1-by-1 feed)
+    const useGrid = layoutMode === "grid" || activeTab === "videos";
+    gallery.className = useGrid ? "gallery-grid" : "feed-stream";
+    gallery.style.display = useGrid ? "grid" : "flex";
+
+    if (items.length === 0) {
+      gallery.innerHTML = `<div class="empty-state">
+        <div style="font-size:2.2rem; margin-bottom:8px;">🎌</div>
+        <p style="font-weight:600; color:#fff; margin-bottom:4px;">No Anime found in this tab yet</p>
+        <p style="font-size:0.82rem;">Add anime items with category "anime" from your upcoming Admin Page.</p>
+      </div>`;
+      return;
+    }
+
+    const imageOnlyList = items.filter(i => i.kind === "image");
+    const frag = document.createDocumentFragment();
+
+    items.forEach((item, idx) => {
+      const likes = getLikeCount(item);
+      const liked = isLikedByMe(item.id);
+      const comments = getCommentCount(item.id);
+      const isVideo = item.kind === "video";
+      const safeTitle = esc(item.title || "Anime");
+      const safeImg = esc(item.imageUrl || "");
+
+      const card = document.createElement("article");
+      card.className = "anime-card";
+      card.style.animationDelay = `${Math.min(idx * 45, 320)}ms`;
+
+      const topBadge = activeTab === "top" && idx < 3
+        ? `<span class="pill-badge rank-badge">🔥 #${idx + 1} Top</span>`
+        : isVideo
+          ? `<span class="pill-badge video-badge">🎬 Anime Video</span>`
+          : `<span class="pill-badge">${esc(item.tag || "Anime Art")}</span>`;
+
+      card.innerHTML = `
+        <div class="card-media ${isVideo ? "is-video" : "is-image"}">
+          <img src="${safeImg}" alt="${safeTitle}" loading="lazy" decoding="async">
+          <div class="media-gradient"></div>
+          <div class="card-badges">
+            ${topBadge}
+            <span class="pill-badge">❤️ ${likes}</span>
+          </div>
+          ${isVideo ? `<div class="play-center-btn"><div class="play-triangle"></div></div>` : `<span class="swipe-hint-chip">Tap to Swipe ↕</span>`}
+        </div>
+        <div class="card-footer">
+          <div class="card-title-row">
+            <div>
+              <div class="card-title">${safeTitle}</div>
+              <div class="card-sub">${isVideo ? (Array.isArray(item.parts) && item.parts.length ? `${item.parts.length} Episodes` : "Anime Stream") : "Double-tap image to Like"}</div>
+            </div>
+          </div>
+          <div class="action-bar">
+            <div class="action-group">
+              <button type="button" class="act-btn ${liked ? "liked" : ""}" data-act="like">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                <span>${likes}</span>
+              </button>
+              <button type="button" class="act-btn" data-act="comment">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <span>${comments}</span>
+              </button>
+            </div>
+            ${!isVideo ? `<button type="button" class="act-btn" data-act="swipe">✨ Fullscreen</button>` : `<button type="button" class="act-btn" data-act="play">▶ Watch</button>`}
+          </div>
+        </div>
+      `;
+
+      const mediaEl = card.querySelector(".card-media");
+      let lastTap = 0;
+
+      mediaEl.addEventListener("click", (e) => {
+        if (isVideo) {
+          openAnimeVideo(item);
+          return;
+        }
+        const now = Date.now();
+        if (now - lastTap < 300) {
+          // Double tap -> Like with heart burst
+          triggerHeartBurst(mediaEl);
+          if (!isLikedByMe(item.id)) toggleLike(item);
+          lastTap = 0;
+        } else {
+          lastTap = now;
+          clearTimeout(mediaEl.__tapTimer);
+          mediaEl.__tapTimer = setTimeout(() => {
+            if (lastTap !== 0) {
+              const imgIdx = imageOnlyList.findIndex(x => x.id === item.id);
+              openSwipeMode(Math.max(imgIdx, 0), imageOnlyList);
+            }
+          }, 260);
+        }
+      });
+
+      card.querySelector('[data-act="like"]').addEventListener("click", () => toggleLike(item));
+      card.querySelector('[data-act="comment"]').addEventListener("click", () => openComments(item));
+      const swipeBtn = card.querySelector('[data-act="swipe"]');
+      if (swipeBtn) {
+        swipeBtn.addEventListener("click", () => {
+          const imgIdx = imageOnlyList.findIndex(x => x.id === item.id);
+          openSwipeMode(Math.max(imgIdx, 0), imageOnlyList);
+        });
+      }
+      const playBtn = card.querySelector('[data-act="play"]');
+      if (playBtn) playBtn.addEventListener("click", () => openAnimeVideo(item));
+
+      frag.appendChild(card);
+    });
+
+    gallery.innerHTML = "";
+    gallery.appendChild(frag);
+  }
+
+  function triggerHeartBurst(container) {
+    const heart = document.createElement("div");
+    heart.className = "heart-burst";
+    heart.textContent = "❤️";
+    container.appendChild(heart);
+    setTimeout(() => heart.remove(), 850);
+  }
+
+  // Like Toggle (Firebase + Local)
+  window.toggleLike = function(item) {
+    const liked = isLikedByMe(item.id);
+    if (liked) {
+      delete localLikes[item.id];
+      localStorage.setItem("hexplay_liked_ids", JSON.stringify(localLikes));
+      remove(ref(db, `anime_likes/${item.id}/${deviceId}`)).catch(() => {});
+      showToast("Removed from Liked");
+    } else {
+      localLikes[item.id] = {
+        id: item.id,
+        title: item.title || "Anime",
+        imageUrl: item.imageUrl || "",
+        kind: item.kind || "image",
+        videoUrl: item.videoUrl || ""
+      };
+      localStorage.setItem("hexplay_liked_ids", JSON.stringify(localLikes));
+      set(ref(db, `anime_likes/${item.id}/${deviceId}`), true).catch(() => {});
+      showToast("❤️ Liked!");
+    }
+    renderFeed();
+    if (document.getElementById("swipeViewer").classList.contains("open")) {
+      refreshSwipeCounts();
+    }
+  };
+
+  // Fullscreen Smooth Swipe / Scroll Viewer
+  window.openSwipeMode = function(startIndex = 0, customList = null) {
+    currentSwipeList = customList && customList.length ? customList : getAllAnimeImages();
+    if (currentSwipeList.length === 0) {
+      showToast("No anime images available yet.");
+      return;
+    }
+
+    currentSwipeIndex = Math.max(0, Math.min(startIndex, currentSwipeList.length - 1));
+    const track = document.getElementById("swipeTrack");
+    track.innerHTML = "";
+
+    currentSwipeList.forEach((item, i) => {
+      const likes = getLikeCount(item);
+      const liked = isLikedByMe(item.id);
+      const comments = getCommentCount(item.id);
+
+      const slide = document.createElement("div");
+      slide.className = "swipe-slide";
+      slide.dataset.id = item.id;
+      slide.dataset.idx = i;
+
+      slide.innerHTML = `
+        <div class="swipe-slide-bg" style="background-image:url('${esc(item.imageUrl)}')"></div>
+        <img src="${esc(item.imageUrl)}" alt="${esc(item.title)}">
+        <div class="swipe-side-actions">
+          <div class="reel-fab-wrap">
+            <button type="button" class="reel-fab ${liked ? "liked" : ""}" data-reel-like="${esc(item.id)}" aria-label="Like">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <span class="reel-fab-count" data-reel-likecount="${esc(item.id)}">${likes}</span>
+          </div>
+          <div class="reel-fab-wrap">
+            <button type="button" class="reel-fab" data-reel-comment="${esc(item.id)}" aria-label="Comment">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </button>
+            <span class="reel-fab-count" data-reel-commentcount="${esc(item.id)}">${comments}</span>
+          </div>
+          <div class="reel-fab-wrap">
+            <button type="button" class="reel-fab" data-reel-share="${esc(item.id)}" aria-label="Share">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            </button>
+            <span class="reel-fab-count">Share</span>
+          </div>
+        </div>
+        <div class="swipe-caption">
+          <h3>${esc(item.title || "Anime Art")}</h3>
+          <p>${esc(item.tag || "Anime")} • Swipe Up/Down or Double-Tap to Like</p>
+        </div>
+      `;
+
+      // Double tap to like on slide image
+      let tapTs = 0;
+      slide.querySelector("img").addEventListener("click", () => {
+        const now = Date.now();
+        if (now - tapTs < 320) {
+          triggerHeartBurst(slide);
+          if (!isLikedByMe(item.id)) toggleLike(item);
+          tapTs = 0;
+        } else {
+          tapTs = now;
+        }
+      });
+
+      slide.querySelector(`[data-reel-like="${item.id}"]`).addEventListener("click", () => toggleLike(item));
+      slide.querySelector(`[data-reel-comment="${item.id}"]`).addEventListener("click", () => openComments(item));
+      slide.querySelector(`[data-reel-share="${item.id}"]`).addEventListener("click", async () => {
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: item.title, url: window.location.href });
+          } else {
+            await navigator.clipboard.writeText(window.location.href);
+            showToast("Link copied!");
+          }
+        } catch (_) {}
+      });
+
+      track.appendChild(slide);
+    });
+
+    const viewer = document.getElementById("swipeViewer");
+    viewer.classList.add("open");
+    document.body.style.overflow = "hidden";
+    updateSwipeCounter();
+
+    requestAnimationFrame(() => {
+      track.scrollTo({ top: currentSwipeIndex * window.innerHeight, behavior: "instant" });
+    });
+  };
+
+  function updateSwipeCounter() {
+    document.getElementById("swipeCounter").textContent = `${currentSwipeIndex + 1} / ${currentSwipeList.length}`;
+  }
+
+  function refreshSwipeCounts() {
+    currentSwipeList.forEach(item => {
+      const btn = document.querySelector(`[data-reel-like="${item.id}"]`);
+      const lCount = document.querySelector(`[data-reel-likecount="${item.id}"]`);
+      const cCount = document.querySelector(`[data-reel-commentcount="${item.id}"]`);
+      if (btn) btn.classList.toggle("liked", isLikedByMe(item.id));
+      if (lCount) lCount.textContent = getLikeCount(item);
+      if (cCount) cCount.textContent = getCommentCount(item.id);
+    });
+  }
+
+  window.navigateSwipe = function(delta) {
+    const next = Math.max(0, Math.min(currentSwipeList.length - 1, currentSwipeIndex + delta));
+    currentSwipeIndex = next;
+    const track = document.getElementById("swipeTrack");
+    track.scrollTo({ top: next * track.clientHeight, behavior: "smooth" });
+    updateSwipeCounter();
+  };
+
+  window.closeSwipeMode = function() {
+    document.getElementById("swipeViewer").classList.remove("open");
+    document.body.style.overflow = "";
+  };
+
+  // Track vertical scroll index + horizontal swipe support inside Swipe Viewer
+  const swipeTrackEl = document.getElementById("swipeTrack");
+  swipeTrackEl.addEventListener("scroll", () => {
+    const idx = Math.round(swipeTrackEl.scrollTop / Math.max(swipeTrackEl.clientHeight, 1));
+    if (idx !== currentSwipeIndex && idx >= 0 && idx < currentSwipeList.length) {
+      currentSwipeIndex = idx;
+      updateSwipeCounter();
+    }
+  }, { passive: true });
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+  swipeTrackEl.addEventListener("touchstart", (e) => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  swipeTrackEl.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      navigateSwipe(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  window.addEventListener("keydown", (e) => {
+    if (!document.getElementById("swipeViewer").classList.contains("open")) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") navigateSwipe(1);
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") navigateSwipe(-1);
+    else if (e.key === "Escape") closeSwipeMode();
+  });
+
+  // Comments Drawer
+  window.openComments = function(item) {
+    activeCommentItemId = item.id;
+    document.getElementById("commentsHeading").textContent = `Comments • ${item.title || "Anime"}`;
+    const savedName = localStorage.getItem("hexplay_comment_name") || "";
+    document.getElementById("commentNameInput").value = savedName;
+    document.getElementById("commentsBackdrop").classList.add("open");
+    renderCommentsList(item.id);
+  };
+
+  window.closeComments = function() {
+    activeCommentItemId = null;
+    document.getElementById("commentsBackdrop").classList.remove("open");
+  };
+
+  function timeAgo(iso) {
+    const diff = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+    if (diff < 60) return "Just now";
+    if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+    if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+    return `${Math.floor(diff / 86400)}d ago`;
+  }
+
+  function renderCommentsList(itemId) {
+    const listEl = document.getElementById("commentsList");
+    const raw = commentsMap[itemId] || {};
+    const entries = Object.keys(raw)
+      .map(k => ({ id: k, ...raw[k] }))
+      .sort((a, b) => new Date(b.time || 0) - new Date(a.time || 0));
+
+    if (entries.length === 0) {
+      listEl.innerHTML = `<div style="text-align:center; color:var(--muted); padding:2.5rem 1rem; font-size:0.88rem;">No comments yet. Be the first to comment! 💬</div>`;
+      return;
+    }
+
+    listEl.innerHTML = entries.map(c => {
+      const name = esc(c.name || "Otaku");
+      const initial = name.charAt(0).toUpperCase() || "A";
+      return `
+        <div class="comment-item">
+          <div class="comment-avatar">${initial}</div>
+          <div class="comment-body">
+            <div class="comment-meta">
+              <span class="comment-author">${name}</span>
+              <span class="comment-time">${timeAgo(c.time || new Date().toISOString())}</span>
+            </div>
+            <div class="comment-text">${esc(c.text)}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  window.postComment = function() {
+    if (!activeCommentItemId) return;
+    const nameInp = document.getElementById("commentNameInput");
+    const textInp = document.getElementById("commentTextInput");
+    const name = nameInp.value.trim() || "Anime Fan";
+    const text = textInp.value.trim();
+
+    if (!text) {
+      showToast("Write a comment first!");
+      return;
+    }
+
+    localStorage.setItem("hexplay_comment_name", name);
+    const payload = {
+      name,
+      text,
+      deviceId,
+      time: new Date().toISOString()
+    };
+
+    const targetId = activeCommentItemId;
+    textInp.value = "";
+
+    // Optimistic update + Firebase push
+    push(ref(db, `anime_comments/${targetId}`), payload)
+      .then(() => showToast("Comment posted!"))
+      .catch(() => {
+        if (!commentsMap[targetId]) commentsMap[targetId] = {};
+        commentsMap[targetId]["local_" + Date.now()] = payload;
+        renderCommentsList(targetId);
+        showToast("Comment added locally");
+      });
+  };
+
+  document.getElementById("commentTextInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") postComment();
+  });
+
+  // Anime Video Opening & History
+  function openAnimeVideo(v) {
+    let hist = JSON.parse(localStorage.getItem("hexplay_watch_history") || "[]");
+    hist = hist.filter(x => x.id !== v.id);
+    hist.unshift({ id: v.id, title: v.title, imageUrl: v.imageUrl, videoUrl: v.videoUrl, parts: v.parts || null });
+    if (hist.length > 25) hist.pop();
+    localStorage.setItem("hexplay_watch_history", JSON.stringify(hist));
+
+    if (Array.isArray(v.parts) && v.parts.length > 0) {
+      showEpisodes(v.title, v.parts, v.id);
+      return;
+    }
+    if (v.videoUrl) {
+      player.open(v.videoUrl, v.title || "Anime Video", v.id);
+    }
+  }
+
+  function showEpisodes(showTitle, parts, vidId) {
+    document.getElementById("epModalTitle").textContent = showTitle;
+    const container = document.getElementById("epListContainer");
+    container.innerHTML = "";
+    parts.forEach((p, idx) => {
+      const card = document.createElement("div");
+      card.className = "ep-card";
+      card.innerHTML = `
+        <div class="ep-thumb">
+          <span class="ep-num">Ep ${idx + 1}</span>
+          <img src="${esc(p.image || "")}" loading="lazy">
+        </div>
+        <div class="ep-title">${esc(p.title || `Episode ${idx + 1}`)}</div>
+      `;
+      card.onclick = () => {
+        document.getElementById("episodesModal").style.display = "none";
+        player.open(p.url, `${showTitle} | ${p.title || `Ep ${idx + 1}`}`, vidId);
+      };
+      container.appendChild(card);
+    });
+    document.getElementById("episodesModal").style.display = "flex";
+  }
+
+  // My Space View
+  window.switchSpaceTab = function(tab) {
+    currentSpaceTab = tab;
+    document.getElementById("tabLiked").classList.toggle("active", tab === "liked");
+    document.getElementById("tabHistory").classList.toggle("active", tab === "history");
+    renderSpaceView();
+  };
+
+  function renderSpaceView() {
+    const grid = document.getElementById("contentGrid");
+    if (currentSpaceTab === "liked") {
+      const likedItems = getCombinedAnime().filter(i => isLikedByMe(i.id));
+      if (likedItems.length === 0) {
+        grid.innerHTML = `<div class="empty-state">No liked anime yet. Double-tap any anime image to save it here ❤️</div>`;
+        return;
+      }
+      grid.innerHTML = "";
+      likedItems.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "space-card";
+        card.innerHTML = `
+          <img src="${esc(item.imageUrl)}" alt="${esc(item.title)}">
+          <div class="space-card-body">
+            <h3>${esc(item.title)}</h3>
+            <div class="btn-group">
+              <button type="button" class="mini-btn mini-play">${item.kind === "video" ? "▶ Watch" : "✨ View"}</button>
+              <button type="button" class="mini-btn mini-del">Unlike</button>
+            </div>
+          </div>
+        `;
+        card.querySelector(".mini-play").onclick = () => {
+          if (item.kind === "video") openAnimeVideo(item);
+          else openSwipeMode(idx, likedItems.filter(x => x.kind === "image"));
+        };
+        card.querySelector(".mini-del").onclick = () => {
+          toggleLike(item);
+          renderSpaceView();
+        };
+        grid.appendChild(card);
+      });
+    } else {
+      const hist = JSON.parse(localStorage.getItem("hexplay_watch_history") || "[]");
+      if (hist.length === 0) {
+        grid.innerHTML = `<div class="empty-state">No anime watch history yet.</div>`;
+        return;
+      }
+      grid.innerHTML = "";
+      hist.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "space-card";
+        card.innerHTML = `
+          <img src="${esc(item.imageUrl || "")}" alt="${esc(item.title)}">
+          <div class="space-card-body">
+            <h3>${esc(item.title)}</h3>
+            <div class="btn-group">
+              <button type="button" class="mini-btn mini-play">▶ Play</button>
+              <button type="button" class="mini-btn mini-del">Remove</button>
+            </div>
+          </div>
+        `;
+        card.querySelector(".mini-play").onclick = () => openAnimeVideo(item);
+        card.querySelector(".mini-del").onclick = () => {
+          const updated = hist.filter(h => h.id !== item.id);
+          localStorage.setItem("hexplay_watch_history", JSON.stringify(updated));
+          renderSpaceView();
+        };
+        grid.appendChild(card);
+      });
+    }
+  }
+
+  // Support (Clean - No GPS)
+  function initSupportView() {
+    onValue(ref(db, `support_requests/${deviceId}`), (snap) => {
+      const form = document.getElementById("supFormSection");
+      const wait = document.getElementById("supWaitingSection");
+      const rep = document.getElementById("supReplySection");
+      form.style.display = "none";
+      wait.style.display = "none";
+      rep.style.display = "none";
+
+      if (!snap.exists()) {
+        form.style.display = "block";
+      } else {
+        const d = snap.val();
+        if (d.status === "replied") {
+          document.getElementById("adminReplyText").textContent = d.adminMessage || "Resolved.";
+          rep.style.display = "block";
+        } else {
+          wait.style.display = "block";
+        }
+      }
+    });
+  }
+
+  window.submitSupportRequest = function() {
+    const name = document.getElementById("reqName").value.trim() || "User";
+    const contact = document.getElementById("reqContact").value.trim();
+    const msg = document.getElementById("reqMsg").value.trim();
+    if (!contact || !msg) {
+      showToast("Please enter contact & message");
+      return;
+    }
+    set(ref(db, `support_requests/${deviceId}`), {
+      name,
+      contactInfo: contact,
+      message: msg,
+      regId: deviceId,
+      time: new Date().toISOString(),
+      status: "pending"
+    }).then(() => showToast("Support ticket submitted!"))
+      .catch(() => showToast("Could not send. Check connection."));
+  };
+
+  window.acknowledgeSupportReply = function() {
+    remove(ref(db, `support_requests/${deviceId}`)).then(() => switchSection("home"));
+  };
+
+  // Search Input
+  document.getElementById("searchInput").addEventListener("input", () => renderFeed());
+
+  // Secure Video Player (Kept clean for Anime Videos)
+  class SecureVideoPlayer {
+    constructor() {
+      this.modal = document.getElementById("playerModal");
+      this.wrapper = document.getElementById("playerWrapper");
+      this.iframeContainer = document.getElementById("iframeContainer");
+      this.iframePlayer = document.getElementById("iframePlayer");
+      this.adContainer = document.getElementById("adContainer");
+      this.adMediaContainer = document.getElementById("adMediaContainer");
+      this.skipBtn = document.getElementById("skipBtn");
+      this.touchCatcher = document.getElementById("touchCatcher");
+      this.smartOverlay = document.getElementById("smartOverlay");
+      this.uiBackBtn = document.getElementById("uiBackBtn");
+      this.isOpen = false;
+      this.hls = null;
+      this.uiTimer = null;
+
+      this.uiBackBtn.addEventListener("click", () => this.close());
+      this.touchCatcher.addEventListener("touchstart", () => {
+        this.smartOverlay.classList.add("active");
+        clearTimeout(this.uiTimer);
+        this.uiTimer = setTimeout(() => this.smartOverlay.classList.remove("active"), 3200);
+        this.touchCatcher.style.pointerEvents = "none";
+        setTimeout(() => { if (this.isOpen) this.touchCatcher.style.pointerEvents = "auto"; }, 160);
+      }, { passive: true });
+    }
+
+    async open(url, title, vidId) {
+      this.isOpen = true;
+      document.body.style.overflow = "hidden";
+      this.modal.style.display = "flex";
+      document.getElementById("overlayTitle").textContent = title;
+      if (activeAd && activeAd.enabled && activeAd.url) this.playAd(url);
+      else this.playMainContent(url);
+    }
+
+    playAd(mainUrl) {
+      this.iframeContainer.style.display = "none";
+      this.adContainer.style.display = "flex";
+      this.skipBtn.style.display = "block";
+      this.skipBtn.classList.add("disabled");
+      let skipTime = parseInt(activeAd.skipTime, 10) || 5;
+      this.skipBtn.textContent = `Skip Ad (${skipTime})`;
+      this.adMediaContainer.innerHTML = activeAd.type === "video"
+        ? `<video src="${esc(activeAd.url)}" autoplay muted playsinline style="max-width:100%;max-height:100%;"></video>`
+        : `<img src="${esc(activeAd.url)}" style="max-width:100%;max-height:100%;object-fit:contain;">`;
+
+      clearInterval(this.adInterval);
+      this.adInterval = setInterval(() => {
+        skipTime--;
+        if (skipTime <= 0) {
+          clearInterval(this.adInterval);
+          this.skipBtn.textContent = "Skip Ad ➔";
+          this.skipBtn.classList.remove("disabled");
+          this.skipBtn.onclick = () => this.playMainContent(mainUrl);
+        } else {
+          this.skipBtn.textContent = `Skip Ad (${skipTime})`;
+        }
+      }, 1000);
+    }
+
+    async playMainContent(embedUrl) {
+      this.adContainer.style.display = "none";
+      this.iframeContainer.style.display = "block";
+      this.adMediaContainer.innerHTML = "";
+      const nativePlayer = document.getElementById("nativePlayer");
+      const iframePlayer = document.getElementById("iframePlayer");
+
+      if (/\.(mp4|m3u8)(\?|$)/i.test(embedUrl) || embedUrl.startsWith("blob:")) {
+        this.startNative(embedUrl, nativePlayer, iframePlayer);
+        return;
+      }
+      try {
+        const res = await fetch(WORKER_URL + encodeURIComponent(embedUrl));
+        const data = await res.json();
+        if (data.success && data.direct_url) this.startNative(data.direct_url, nativePlayer, iframePlayer);
+        else this.startIframe(embedUrl, iframePlayer, nativePlayer);
+      } catch (_) {
+        this.startIframe(embedUrl, iframePlayer, nativePlayer);
+      }
+    }
+
+    destroyHls() {
+      if (this.hls) { this.hls.destroy(); this.hls = null; }
+    }
+
+    startNative(url, nativePlayer, iframePlayer) {
+      this.destroyHls();
+      iframePlayer.style.display = "none";
+      iframePlayer.src = "";
+      this.smartOverlay.style.display = "none";
+      this.touchCatcher.style.pointerEvents = "none";
+      nativePlayer.style.display = "block";
+
+      if (/\.m3u8(\?|$)/i.test(url) && window.Hls && window.Hls.isSupported()) {
+        this.hls = new window.Hls({ enableWorker: true, lowLatencyMode: true });
+        this.hls.loadSource(url);
+        this.hls.attachMedia(nativePlayer);
+        this.hls.on(window.Hls.Events.MANIFEST_PARSED, () => nativePlayer.play().catch(() => {}));
+      } else {
+        nativePlayer.src = url;
+        nativePlayer.play().catch(() => {});
+      }
+    }
+
+    startIframe(url, iframePlayer, nativePlayer) {
+      this.destroyHls();
+      nativePlayer.style.display = "none";
+      nativePlayer.pause();
+      nativePlayer.src = "";
+      iframePlayer.style.display = "block";
+      this.smartOverlay.style.display = "flex";
+      this.touchCatcher.style.pointerEvents = "auto";
+      iframePlayer.src = url;
+      this.smartOverlay.classList.add("active");
+      clearTimeout(this.uiTimer);
+      this.uiTimer = setTimeout(() => this.smartOverlay.classList.remove("active"), 3200);
+    }
+
+    close() {
+      this.isOpen = false;
+      this.destroyHls();
+      clearInterval(this.adInterval);
+      this.modal.style.display = "none";
+      document.body.style.overflow = "";
+      this.iframePlayer.src = "";
+      const nativePlayer = document.getElementById("nativePlayer");
+      nativePlayer.pause();
+      nativePlayer.src = "";
+    }
+  }
+
+  const player = new SecureVideoPlayer();
+
+  // Initial Render
+  document.getElementById("loading").style.display = "none";
+  renderFeed();
+</script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+</script>
+
+</body>
+</html>
